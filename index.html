@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>RankUp Pro - 12 Premium Tools + Investment Levels | €1 to €100</title>
+<meta name="description" content="12+ premium digital tools. Invest from €1 to €100 and unlock everything. Password generator, SEO analyzer, Markdown editor, JSON formatter and more. One-time payment.">
+<meta name="keywords" content="premium tools online, investment productivity, password generator, SEO analyzer, digital tools worldwide">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="RankUp Pro - Premium Tools by Investment Level">
+<meta property="og:description" content="12 digital tools. Invest from €1.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RankUp Pro","description":"Premium tool suite with investment level system","applicationCategory":"BusinessApplication","operatingSystem":"All"}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+*{font-family:'Inter',sans-serif;margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+.tier-card{background:white;border-radius:20px;padding:24px 20px;box-shadow:0 8px 40px rgba(0,0,0,0.06);transition:all 0.3s;border:2px solid transparent;position:relative}
+.tier-card:hover{transform:translateY(-4px)}
+.tier-card.featured{border-color:#6366f1}
+.gradient-hero{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#312e81 100%)}
+.tool-btn{background:white;border:2px solid #e2e8f0;padding:10px 16px;border-radius:12px;font-weight:500;transition:all 0.2s;color:#475569;font-size:13px;display:flex;align-items:center;gap:8px;width:100%;cursor:pointer}
+.tool-btn.active{background:#6366f1;border-color:#6366f1;color:white}
+.tool-panel{background:white;border-radius:20px;padding:24px;box-shadow:0 4px 24px rgba(0,0,0,0.04);min-height:280px;border:1px solid #f1f5f9;position:relative}
+.input-field{border:2px solid #e2e8f0;border-radius:10px;padding:10px 14px;transition:all 0.2s;width:100%;font-size:14px}
+.input-field:focus{border-color:#6366f1;outline:none}
+.paypal-tier-btn{background:linear-gradient(135deg,#0070ba,#005ea6);color:white;padding:10px 24px;border-radius:10px;font-weight:600;font-size:13px;transition:all 0.2s;border:none;cursor:pointer;width:100%}
+.paypal-tier-btn:hover{transform:translateY(-2px)}
+.lang-btn{padding:5px 12px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;border:2px solid transparent}
+.lang-btn.active{background:white;border-color:#6366f1;color:#6366f1}
+.lang-btn:not(.active){background:rgba(255,255,255,0.15);color:white}
+.share-bar{position:fixed;bottom:0;left:0;right:0;background:white;padding:10px 16px;box-shadow:0 -4px 20px rgba(0,0,0,0.1);z-index:50;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;border-top:1px solid #e2e8f0}
+.share-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-weight:500;font-size:11px;cursor:pointer;border:none}
+.locked-blur{filter:blur(4px);pointer-events:none;user-select:none}
+.unlock-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.7);border-radius:20px;z-index:10;backdrop-filter:blur(2px)}
+.notification{position:fixed;bottom:80px;right:16px;background:#1e293b;color:white;padding:14px 20px;border-radius:12px;z-index:999;font-weight:500;animation:slideUp 0.3s ease;max-width:320px;font-size:13px}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-16">
+<div id="app">
+<div class="share-bar">
+<span class="text-[10px] text-slate-400 font-medium self-center">🔗</span>
+<button @click="shareWA" class="share-btn bg-green-50 text-green-600">📱 WhatsApp</button>
+<button @click="shareTG" class="share-btn bg-blue-50 text-blue-600">✈️ Telegram</button>
+<button @click="shareTW" class="share-btn bg-sky-50 text-sky-600">𝕏</button>
+<button @click="shareFB" class="share-btn bg-indigo-50 text-indigo-600">f</button>
+<button @click="shareNative" class="share-btn bg-slate-100 text-slate-600">📤 Share</button>
+</div>
+
+<nav class="bg-white/80 backdrop-blur-xl border-b border-slate-200/50 sticky top-0 z-40">
+<div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs">R</div>
+<span class="text-lg font-bold text-slate-800">RankUp <span class="text-indigo-600">Pro</span></span>
+</div>
+<div class="flex items-center gap-2">
+<button @click="lang='es'" :class="['lang-btn', lang==='es'?'active':'']">ES</button>
+<button @click="lang='en'" :class="['lang-btn', lang==='en'?'active':'']">EN</button>
+<a href="#tiers" class="bg-indigo-600 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-indigo-700 transition">{{ t('invest_btn') }}</a>
+</div>
+</div>
+</nav>
+
+<section class="gradient-hero text-white">
+<div class="max-w-6xl mx-auto px-6 py-16 md:py-24 text-center">
+<h1 class="text-3xl md:text-5xl font-extrabold mb-4">{{ t('hero_title') }}<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-purple-300">{{ t('hero_span') }}</span></h1>
+<p class="text-slate-300 text-base md:text-lg max-w-3xl mx-auto mb-8">{{ t('hero_sub') }}</p>
+<div class="flex justify-center gap-4 flex-wrap">
+<a href="#tiers" class="bg-white text-indigo-700 font-bold px-10 py-4 rounded-2xl hover:bg-indigo-50 transition shadow-2xl">{{ t('view_tiers') }}</a>
+<a href="#tools" class="bg-white/10 backdrop-blur border border-white/20 font-semibold px-8 py-4 rounded-2xl hover:bg-white/20 transition">{{ t('try_free') }}</a>
+</div>
+<div class="flex justify-center gap-6 md:gap-12 mt-10 text-sm flex-wrap">
+<div><div class="text-2xl font-black">+230</div><div class="text-indigo-200 text-xs">{{ t('users') }}</div></div>
+<div><div class="text-2xl font-black">12</div><div class="text-indigo-200 text-xs">{{ t('tools_count') }}</div></div>
+<div><div class="text-2xl font-black">6</div><div class="text-indigo-200 text-xs">{{ t('levels') }}</div></div>
+<div><div class="text-2xl font-black">{{ t('from_price') }}</div><div class="text-indigo-200 text-xs">{{ t('from_label') }}</div></div>
+</div>
+</div>
+</section>
+
+<section id="tiers" class="py-16 bg-white">
+<div class="max-w-6xl mx-auto px-6">
+<div class="text-center mb-10">
+<span class="text-xs bg-indigo-50 text-indigo-600 px-4 py-1.5 rounded-full font-semibold">{{ t('one_time') }}</span>
+<h2 class="text-3xl font-extrabold text-slate-800 mt-4 mb-3">{{ t('tiers_title') }}</h2>
+<p class="text-slate-500 max-w-xl mx-auto text-sm">{{ t('tiers_sub') }}</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+<div v-for="(t,i) in tiers" :key="i" :class="['tier-card text-center', t.popular?'featured':'']">
+<div v-if="t.popular" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-bold px-3 py-1 rounded-full whitespace-nowrap">🔥 {{ t('popular') }}</div>
+<div class="text-2xl mb-2">{{ t.emoji }}</div>
+<div class="text-sm font-bold text-slate-800">{{ t('level') }} {{ t.level }}</div>
+<div class="text-2xl font-extrabold text-indigo-600 my-2">{{ t.price }}€</div>
+<ul class="text-left space-y-1.5 mb-4">
+<li v-for="(f,fi) in t.feats" :key="fi" class="text-xs text-slate-600 flex items-start gap-1.5"><span class="text-green-500 text-[10px] mt-0.5">✓</span>{{ f }}</li>
+</ul>
+<a :href="paypalLink('Level+'+t.level,t.price)" target="_blank" class="paypal-tier-btn text-xs !py-2.5">{{ t('invest') }} {{ t.price }}€</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tools" class="py-16 bg-slate-50">
+<div class="max-w-6xl mx-auto px-6">
+<div class="text-center mb-10">
+<h2 class="text-3xl font-extrabold text-slate-800 mb-3">{{ t('tools_title') }}</h2>
+<p class="text-slate-500 text-sm max-w-xl mx-auto">{{ t('tools_sub') }}</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+<div class="lg:col-span-1 space-y-1.5">
+<button v-for="(t,i) in tools" :key="i" @click="activeTool=i" :class="['tool-btn text-sm', activeTool===i?'active':'']">
+<span>{{ t.icon }}</span><span class="text-xs">{{ t[l.attr('name')] }}</span>
+<span v-if="t.tier>0" class="ml-auto text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded-full font-bold">L{{ t.tier }}</span>
+<span v-if="t.tier>currentTier" class="ml-1 text-xs text-slate-300">🔒</span>
+</button>
+</div>
+<div class="lg:col-span-3">
+<div v-for="(t,i) in tools" :key="i" v-show="activeTool===i" class="tool-panel">
+<div v-if="t.tier>currentTier" class="unlock-overlay">
+<div class="text-center bg-white/95 p-6 rounded-2xl shadow-xl max-w-xs mx-auto">
+<div class="text-4xl mb-3">🔒</div><h3 class="text-lg font-bold text-slate-800 mb-1">{{ t('unlock_level') }} {{ t.tier }}</h3>
+<p class="text-xs text-slate-500 mb-4">{{ t('unlock_text') }} {{ tierPrice(t.tier) }}</p>
+<a :href="paypalLink(t[l.attr('name')],TIER_PRICES[t.tier])" target="_blank" class="inline-block bg-indigo-600 text-white text-sm font-semibold px-6 py-3 rounded-xl hover:bg-indigo-700 transition">{{ t('invest') }} {{ tierPrice(t.tier) }}</a>
+</div>
+</div>
+<div :class="t.tier>currentTier?'locked-blur':''">
+<div class="flex items-start justify-between mb-4">
+<div><h3 class="text-lg font-bold text-slate-800">{{ t.icon }} {{ t[l.attr('name')] }}</h3><p class="text-xs text-slate-400">{{ t[l.attr('desc')] }}</p></div>
+<button @click="shareTool(t)" class="text-indigo-500 hover:text-indigo-700 text-xs font-medium">📤 Share</button>
+</div>
+<div v-html="t.component" class="min-h-[140px]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gradient-hero text-white py-16">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<h2 class="text-3xl font-extrabold mb-4">{{ t('cta_title') }}</h2>
+<p class="text-slate-300 text-base mb-6 max-w-xl mx-auto">{{ t('cta_sub') }}</p>
+<div class="flex justify-center gap-4 flex-wrap">
+<a href="#tiers" class="bg-white text-indigo-700 font-bold px-10 py-4 rounded-2xl hover:bg-indigo-50 transition shadow-2xl">{{ t('invest_now') }}</a>
+<button @click="shareWA" class="bg-white/10 border border-white/30 font-semibold px-8 py-4 rounded-2xl hover:bg-white/20 transition text-sm">📱 {{ t('share') }}</button>
+</div>
+</div>
+</section>
+
+<footer class="bg-slate-900 text-slate-400 py-8">
+<div class="max-w-6xl mx-auto px-6 text-center">
+<p class="text-sm mb-3">{{ t('footer_text') }}</p>
+<div class="flex justify-center gap-4 text-sm flex-wrap">
+<button @click="shareWA" class="text-green-400 hover:text-green-300 text-xs">📱 {{ t('share') }}</button>
+</div>
+<p class="text-xs mt-5 text-slate-600">{{ t('copyright') }}</p>
+</div>
+</footer>
+</div>
+
+<script>
+const{createApp}=Vue;
+const PAYPAL_EMAIL=btoa('carlos.valderas8@gmail.com');
+const APP_URL='https://anyclaw.store/claim/9ns22q';
+const INV_URL='https://anyclaw.store/claim/gwih45';
+const TIER_PRICES={1:1,2:5,3:10,4:25,5:50,6:100};
+const LANG={
+en:{
+share:'Share',invest_btn:'Invest',hero_title:'12 Premium Tools','hero_span':'from €1',
+hero_sub:'12+ tools that work automatically. Password generator, SEO analyzer, JSON formatter, Markdown editor, and more. One-time investment, lifetime access.',
+view_tiers:'View Investment Levels',try_free:'Try Free Tools',
+users:'Users',tools_count:'Tools',levels:'Levels',
+from_price:'1€',from_label:'From',
+one_time:'ONE-TIME PAYMENT · NO SUBSCRIPTION',
+tiers_title:'Choose Your Investment Level',
+tiers_sub:'Invest once, use forever. Each level unlocks more tools.',
+level:'Level',popular:'POPULAR',invest:'Invest',
+tools_title:'Automatic Tools',tools_sub:'All tools work on your browser. No installation needed.',
+unlock_level:'Unlock Level',unlock_text:'Invest',
+cta_title:'Start Investing in Your Productivity',
+cta_sub:'12+ tools · one-time payment · instant access · worldwide',
+invest_now:'Invest Now',
+footer_text:'RankUp Pro · 12 premium tools · PayPal payments',
+copyright:'© 2026 RankUp Pro · Made for creators worldwide',
+// tool names
+'Contador Premium':'Word Counter','Generador Pass':'Password Gen',
+'Conversor Color':'Color Converter','Texto Inteligente':'Smart Text',
+'JSON Formatter':'JSON Formatter','Markdown Editor':'MD Editor',
+'URL Tools':'URL Tools','Analizador SEO':'SEO Analyzer',
+'Lorem Ipsum':'Lorem Ipsum','Bases Numéricas':'Number Base',
+// tool descs
+'Analiza textos con estadísticas avanzadas':'Word, char & line counter',
+'Contraseñas seguras al instante':'Secure passwords instantly',
+'Convierte entre HEX, RGB y HSL':'Convert HEX, RGB & HSL',
+'Convierte y transforma textos':'Transform text case',
+'Formatea, comprime y valida JSON':'Format, minify & validate',
+'Escribe y previsualiza Markdown':'Write & preview Markdown',
+'Codifica y decodifica URLs':'Encode/decode URLs',
+'Densidad de palabras clave':'Keyword density analysis',
+'Genera texto de relleno':'Generate filler text',
+'Convierte entre bases numéricas':'Convert between bases'
+},
+es:{
+share:'Compartir',invest_btn:'Invertir',hero_title:'12 Herramientas Premium','hero_span':'desde 1€',
+hero_sub:'+12 herramientas que funcionan solas. Generador de contraseñas, analizador SEO, formateador JSON, editor Markdown y más. Inversión única, acceso vitalicio.',
+view_tiers:'Ver Niveles',try_free:'Probar Gratis',
+users:'Usuarios',tools_count:'Herramientas',levels:'Niveles',
+from_price:'1€',from_label:'Desde',
+one_time:'PAGO ÚNICO · SIN SUSCRIPCIÓN',
+tiers_title:'Elige tu Nivel de Inversión',
+tiers_sub:'Invierte una vez, usa siempre. Cada nivel suma más herramientas.',
+level:'Nivel',popular:'POPULAR',invest:'Invertir',
+tools_title:'Herramientas Automáticas',tools_sub:'Todas funcionan en tu navegador. Sin instalación.',
+unlock_level:'Desbloquea Nivel',unlock_text:'Invierte',
+cta_title:'Empieza a Invertir en tu Productividad',
+cta_sub:'12 herramientas · pago único · acceso inmediato · global',
+invest_now:'Invertir Ahora',
+footer_text:'RankUp Pro · 12 herramientas premium · Pagos PayPal',
+copyright:'© 2026 RankUp Pro · Hecho para creadores del mundo',
+// tool names are same in ES
+'Contador Premium':'Contador Premium','Generador Pass':'Generador Pass',
+'Conversor Color':'Conversor Color','Texto Inteligente':'Texto Inteligente',
+'JSON Formatter':'JSON Formatter','Markdown Editor':'Markdown Editor',
+'URL Tools':'URL Tools','Analizador SEO':'Analizador SEO',
+'Lorem Ipsum':'Lorem Ipsum','Bases Numéricas':'Bases Numéricas',
+// tool descs are same in ES
+'Word, char & line counter':'Analiza textos con estadísticas avanzadas',
+'Secure passwords instantly':'Contraseñas seguras al instante',
+'Convert HEX, RGB & HSL':'Convierte entre HEX, RGB y HSL',
+'Transform text case':'Convierte y transforma textos',
+'Format, minify & validate':'Formatea, comprime y valida JSON',
+'Write & preview Markdown':'Escribe y previsualiza Markdown',
+'Encode/decode URLs':'Codifica y decodifica URLs',
+'Keyword density analysis':'Densidad de palabras clave',
+'Generate filler text':'Genera texto de relleno',
+'Convert between bases':'Convierte entre bases numéricas'
+}
+};
+createApp({
+data(){
+const userLang=navigator.language||'en';
+return{
+activeTool:0,currentTier:0,
+lang:userLang.startsWith('es')?'es':'en',
+TIER_PRICES,
+tiers:[
+{level:1,price:1,emoji:'🚀',popular:false,feats:['Word counter','Password gen','Color converter','No ads']},
+{level:2,price:5,emoji:'⚡',popular:false,feats:['All L1 +','Smart text','JSON formatter','SEO analyzer']},
+{level:3,price:10,emoji:'🔥',popular:true,feats:['All L2 +','Markdown editor','URL encoder/decoder','Priority support']},
+{level:4,price:25,emoji:'💎',popular:false,feats:['All L3 +','Number base conv.','Dashboard & stats','API access']},
+{level:5,price:50,emoji:'👑',popular:false,feats:['All L4 +','Task automation','Bulk export','VIP support']},
+{level:6,price:100,emoji:'🏆',popular:false,feats:['All L5 +','White-Label','Custom branding','Resell rights']}
+],
+tools:[
+{icon:'📝',name:'Contador Premium',desc:'Word, char & line counter',tier:0,component:'<div class="space-y-3"><textarea id="tc" class="input-field h-24 resize-none text-sm" placeholder="Paste your text..." oninput="document.getElementById(\'tw\').textContent=this.value.trim()?this.value.trim().split(/\\s+/).length:0;document.getElementById(\'tc2\').textContent=this.value.length;document.getElementById(\'tl\').textContent=this.value.split(\'\\n\').length"></textarea><div class="grid grid-cols-3 gap-3"><div class="bg-indigo-50 rounded-xl p-4 text-center"><div class="text-2xl font-bold text-indigo-600" id="tw">0</div><div class="text-xs text-slate-500">Words</div></div><div class="bg-purple-50 rounded-xl p-4 text-center"><div class="text-2xl font-bold text-purple-600" id="tc2">0</div><div class="text-xs text-slate-500">Chars</div></div><div class="bg-green-50 rounded-xl p-4 text-center"><div class="text-2xl font-bold text-green-600" id="tl">1</div><div class="text-xs text-slate-500">Lines</div></div></div></div>'},
+{icon:'🔑',name:'Generador Pass',desc:'Secure passwords instantly',tier:0,component:'<div class="space-y-3"><div class="flex gap-2"><input id="pg" class="input-field text-lg font-mono text-center" readonly placeholder="••••••••"><button onclick="var l=16,c=\'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()\',r=\'\';for(var i=0;i<l;i++)r+=c[Math.floor(Math.random()*c.length)];document.getElementById(\'pg\').value=r" class="bg-indigo-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-indigo-700 transition flex-shrink-0">Generate</button><button onclick="navigator.clipboard.writeText(document.getElementById(\'pg\').value)" class="bg-slate-100 text-slate-600 font-semibold px-3 py-2.5 rounded-xl">📋</button></div><label class="flex items-center gap-3 text-sm text-slate-600"><input type="range" min="4" max="32" value="16" class="flex-1" oninput="document.getElementById(\'pl\').textContent=this.value"><span id="pl">16</span> chars</label></div>'},
+{icon:'🎨',name:'Conversor Color',desc:'Convert HEX, RGB & HSL',tier:0,component:'<div class="space-y-3"><div class="flex gap-3"><input id="ci" class="input-field font-mono" value="#6366f1" oninput="updateC(this.value)"><div id="cp" class="w-12 h-11 rounded-xl border" style="background:#6366f1"></div></div><div class="grid grid-cols-3 gap-2"><div class="bg-slate-50 rounded-xl p-3"><div class="text-xs text-slate-400">HEX</div><div class="font-mono font-semibold text-sm" id="chex">#6366f1</div></div><div class="bg-slate-50 rounded-xl p-3"><div class="text-xs text-slate-400">RGB</div><div class="font-mono font-semibold text-sm" id="crgb">rgb(99,102,241)</div></div><div class="bg-slate-50 rounded-xl p-3"><div class="text-xs text-slate-400">HSL</div><div class="font-mono font-semibold text-sm" id="chsl">hsl(239,84%,67%)</div></div></div></div><script>function updateC(h){var e=document.getElementById(\'cp\');if(!/^#[0-9A-Fa-f]{6}$/.test(h))return;e.style.background=h;var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);document.getElementById(\'chex\').textContent=h;document.getElementById(\'crgb\').textContent=\'rgb(\'+r+\',\'+g+\',\'+b+\')\';var rr=r/255,gg=g/255,bb=b/255,mm=Math.max(rr,gg,bb),m=Math.min(rr,gg,bb),d=mm-m;if(d<0.001)return;var l=(mm+m)/2,s=d/(l>0.5?2-mm-m:mm+m),hu=0;if(mm===rr)hu=((gg-bb)/d+(gg<bb?6:0))*60;else if(mm===gg)hu=((bb-rr)/d+2)*60;else hu=((rr-gg)/d+4)*60;document.getElementById(\'chsl\').textContent=\'hsl(\'+Math.round(hu)+\',\'+Math.round(s*100)+\'%,\'+Math.round(l*100)+\'%)\'}<\/script>'},
+{icon:'🔠',name:'Texto Inteligente',desc:'Transform text case',tier:2,component:'<div class="space-y-3"><textarea id="ti" class="input-field h-20 resize-none text-sm" placeholder="Type text here..."></textarea><div class="flex flex-wrap gap-2"><button onclick="document.getElementById(\'ti\').value=document.getElementById(\'ti\').value.toUpperCase()" class="bg-indigo-100 text-indigo-700 font-medium px-4 py-2 rounded-xl hover:bg-indigo-200 text-xs">UPPER</button><button onclick="document.getElementById(\'ti\').value=document.getElementById(\'ti\').value.toLowerCase()" class="bg-indigo-100 text-indigo-700 font-medium px-4 py-2 rounded-xl hover:bg-indigo-200 text-xs">lower</button><button onclick="var t=document.getElementById(\'ti\');t.value=t.value.replace(/\\w\\S*/g,function(w){return w[0].toUpperCase()+w.slice(1).toLowerCase()})" class="bg-indigo-100 text-indigo-700 font-medium px-4 py-2 rounded-xl hover:bg-indigo-200 text-xs">Title</button><button onclick="var t=document.getElementById(\'ti\');t.value=t.value.split(\'\').reverse().join(\'\')" class="bg-indigo-100 text-indigo-700 font-medium px-4 py-2 rounded-xl hover:bg-indigo-200 text-xs">Reverse</button></div></div>'},
+{icon:'📋',name:'JSON Formatter',desc:'Format, minify & validate',tier:2,component:'<div class="space-y-3"><textarea id="jf" class="input-field h-20 font-mono text-xs resize-none" placeholder=\'{"example": "paste JSON here"}\'></textarea><div class="flex gap-2 flex-wrap"><button onclick="try{document.getElementById(\'jf\').value=JSON.stringify(JSON.parse(document.getElementById(\'jf\').value),null,2)}catch(e){alert(\'Invalid JSON\')}" class="bg-indigo-600 text-white font-medium px-4 py-2 rounded-xl hover:bg-indigo-700 text-xs">Format</button><button onclick="try{document.getElementById(\'jf\').value=JSON.stringify(JSON.parse(document.getElementById(\'jf\').value))}catch(e){alert(\'Invalid JSON\')}" class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-xl hover:bg-slate-200 text-xs">Minify</button><button onclick="try{JSON.parse(document.getElementById(\'jf\').value);alert(\'✅ Valid JSON\')}catch(e){alert(\'❌ Invalid: \'+e.message)}" class="bg-green-100 text-green-700 font-medium px-4 py-2 rounded-xl hover:bg-green-200 text-xs">✓ Validate</button></div></div>'},
+{icon:'✍️',name:'Markdown Editor',desc:'Write & preview Markdown',tier:3,component:'<div class="grid grid-cols-2 gap-3"><textarea id="md" class="input-field h-36 font-mono text-xs resize-none" placeholder="# Title&#10;**bold** *italic*" oninput="renderMD()"></textarea><div id="mdp" class="border border-slate-200 rounded-xl p-3 h-36 overflow-y-auto text-xs"></div></div><script>function renderMD(){var t=document.getElementById(\'md\').value;var h=t.replace(/### (.+)/g,\'<h3 class="text-sm font-bold">$1</h3>\').replace(/## (.+)/g,\'<h2 class="text-base font-bold">$1</h2>\').replace(/# (.+)/g,\'<h1 class="text-lg font-bold">$1</h1>\').replace(/\*\*(.+?)\*\*/g,\'<b>$1</b>\').replace(/\*(.+?)\*/g,\'<i>$1</i>\').replace(/\n- (.+)/g,\'<li>$1</li>\').replace(/(<li>.*?<\/li>)/g,\'<ul>$1</ul>\').replace(/\n/g,\'<br>\');document.getElementById(\'mdp\').innerHTML=h||\'<span class="text-slate-300">Type to preview...</span>\'}<\/script>'},
+{icon:'🔗',name:'URL Tools',desc:'Encode/decode URLs',tier:3,component:'<div class="space-y-3"><textarea id="ue" class="input-field h-20 resize-none font-mono text-xs" placeholder="Text or URL..."></textarea><div class="flex gap-2"><button onclick="document.getElementById(\'ue\').value=encodeURIComponent(document.getElementById(\'ue\').value)" class="bg-indigo-600 text-white font-medium px-4 py-2 rounded-xl hover:bg-indigo-700 text-xs">Encode</button><button onclick="try{document.getElementById(\'ue\').value=decodeURIComponent(document.getElementById(\'ue\').value)}catch(e){alert(\'Error\')}" class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-xl hover:bg-slate-200 text-xs">Decode</button><button onclick="navigator.clipboard.writeText(document.getElementById(\'ue\').value)" class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-xl hover:bg-slate-200 text-xs">📋</button></div></div>'},
+{icon:'📊',name:'Analizador SEO',desc:'Keyword density analysis',tier:2,component:'<div class="space-y-3"><textarea id="sa" class="input-field h-20 resize-none text-sm" placeholder="Paste text to analyze keywords..."></textarea><button onclick="var t=document.getElementById(\'sa\').value;if(!t.trim()){alert(\'Paste text first\');return}var w=t.toLowerCase().match(/[a-záéíóúüñ]+/gi);if(!w){alert(\'No words found\');return}var c={};w.forEach(function(p){c[p]=(c[p]||0)+1});var s=Object.entries(c).sort(function(a,b){return b[1]-a[1]}).slice(0,10);var h=\'<table class="w-full text-xs"><tr class="border-b"><th class="text-left py-1.5 font-semibold">Keyword</th><th class="text-right py-1.5 font-semibold">Count</th><th class="text-right py-1.5 font-semibold">%</th></tr>\';s.forEach(function(e){h+=\'<tr class="border-b border-slate-50"><td class="py-1.5">\'+e[0]+\'</td><td class="text-right">\'+e[1]+\'</td><td class="text-right text-indigo-600 font-medium">\'+(e[1]/w.length*100).toFixed(1)+\'%</td></tr>\'});h+=\'<tr class="font-semibold border-t"><td class="py-1.5">Total</td><td class="text-right">\'+w.length+\'</td><td class="text-right">100%</td></tr></table>\';document.getElementById(\'sar\').innerHTML=h" class="bg-indigo-600 text-white font-medium px-4 py-2 rounded-xl hover:bg-indigo-700 text-xs">Analyze</button><div id="sar" class="bg-slate-50 rounded-xl p-3 min-h-[60px] text-xs"></div></div>'},
+{icon:'📐',name:'Lorem Ipsum',desc:'Generate filler text',tier:2,component:'<div class="space-y-3"><label class="flex items-center gap-3 text-sm text-slate-600"><span>Paragraphs:</span><input type="number" id="lp" value="3" min="1" max="20" class="input-field w-20 text-center"></label><button onclick="var n=parseInt(document.getElementById(\'lp\').value)||3;var l=\'Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\'.split(\' \');var r=\'\';for(var p=0;p<n;p++){var c=Math.floor(Math.random()*30)+15;for(var i=0;i<c;i++)r+=l[Math.floor(Math.random()*l.length)]+\' \';r+=\'.\\n\\n\'}document.getElementById(\'lg\').value=r" class="bg-indigo-600 text-white font-medium px-4 py-2 rounded-xl hover:bg-indigo-700 text-xs">Generate</button><textarea id="lg" class="input-field h-20 resize-none text-xs" readonly></textarea></div>'},
+{icon:'🔢',name:'Bases Numéricas',desc:'Dec / Bin / Hex / Oct',tier:4,component:'<div class="grid grid-cols-2 gap-3"><div><label class="text-xs text-slate-600 mb-1 block">Decimal</label><input type="number" id="n10" class="input-field text-sm" oninput="convN(10)"></div><div><label class="text-xs text-slate-600 mb-1 block">Binary</label><input id="n2" class="input-field font-mono text-sm" oninput="convN(2)"></div><div><label class="text-xs text-slate-600 mb-1 block">Hex</label><input id="n16" class="input-field font-mono text-sm" oninput="convN(16)"></div><div><label class="text-xs text-slate-600 mb-1 block">Octal</label><input id="n8" class="input-field font-mono text-sm" oninput="convN(8)"></div></div><script>function convN(b){var ids=[\'n10\',\'n2\',\'n16\',\'n8\'];var v=document.getElementById(\'n\'+b).value;if(!v){ids.forEach(function(id){if(id!==\'n\'+b)document.getElementById(id).value=\'\'});return}var d=b===10?parseInt(v):parseInt(v,b);if(isNaN(d)){ids.forEach(function(id){if(id!==\'n\'+b)document.getElementById(id).value=\'\'});return}ids.forEach(function(id){var nb=parseInt(id.slice(1));if(nb!==b)document.getElementById(id).value=nb===10?d:d.toString(nb).toUpperCase()})}<\/script>'}
+]
+}
+},
+computed:{l(){return LANG[this.lang]||LANG.en}},
+methods:{
+t(key){return (this.l||LANG.en)[key]||key},
+paypalLink(item,amount){
+const e=atob(PAYPAL_EMAIL);
+return 'https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business='+encodeURIComponent(e)+'&item_name=RankUp+Pro+-+'+item+'&amount='+amount+'&currency_code=EUR';
+},
+tierPrice(n){return {1:'1€',2:'5€',3:'10€',4:'25€',5:'50€',6:'100€'}[n]||'—'},
+shareWA(){const msg=encodeURIComponent('🚀 12 premium tools from €1: '+APP_URL+'\n📄 Free invoice generator: '+INV_URL);window.open('https://wa.me/?text='+msg,'_blank')},
+shareTG(){window.open('https://t.me/share/url?url='+APP_URL+'&text='+encodeURIComponent('🚀 12 premium tools from €1'),'_blank')},
+shareTW(){const msg=encodeURIComponent('🚀 12 premium digital tools. Invest from €1: '+APP_URL+'\n📄 Free invoices: '+INV_URL);window.open('https://twitter.com/intent/tweet?text='+msg,'_blank')},
+shareFB(){window.open('https://www.facebook.com/sharer.php?u='+APP_URL,'_blank')},
+shareNative(){if(navigator.share)navigator.share({title:'RankUp Pro',text:'12 premium tools from €1: '+APP_URL,url:APP_URL}).catch(()=>{});else this.shareWA()},
+shareTool(t){const txt='🔧 '+t.name+' - '+t.desc+'\n\n🚀 '+APP_URL;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
+}
+}).mount('#app')
+</script>
+</body>
+</html>
