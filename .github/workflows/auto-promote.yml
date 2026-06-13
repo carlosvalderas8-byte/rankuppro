@@ -1,0 +1,55 @@
+name: Auto-Promotion Cron
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'  # Cada 2 horas
+  workflow_dispatch:        # También manual
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Auto-Promotion Check
+        run: |
+          python3 -c "
+import urllib.request, urllib.parse, random, time, json
+
+INVOICE_URL = 'https://invoicepro-2.anyclaw.store/'
+RANKUP_URL = 'https://rankuppro.anyclaw.store/'
+BUSINESS_URL = 'https://anyclaw.store/claim/f4a5mg'
+FACEBOOK_PAGE = 'https://www.facebook.com/profile.php?id=61572106911286'
+
+MENSAJES = [
+    '📄 Crea facturas profesionales GRATIS',
+    '☕ Facturas PDF sin registro, sin límites',
+    '🚀 12 herramientas premium desde 1€',
+    '🔥 Pass generator, SEO analyzer, Markdown editor',
+    '⚡ Inversión única desde 1€, herramientas de por vida',
+    '🏢 Paquetes empresa desde 250€',
+]
+
+def check(url):
+    try:
+        req = urllib.request.Request(url)
+        return urllib.request.urlopen(req, timeout=15).getcode()
+    except urllib.error.HTTPError as e:
+        return e.code
+    except:
+        return 'timeout'
+
+msg = random.choice(MENSAJES)
+print(f'⏰ {time.strftime(\"%Y-%m-%d %H:%M:%S\")} UTC')
+print(f'📢 {msg}')
+print()
+for name, url in [('InvoicePro', INVOICE_URL), ('RankUp Pro', RANKUP_URL), ('RankUp Business', BUSINESS_URL)]:
+    print(f'  {name}: HTTP {check(url)} → {url}')
+print()
+print(f'👍 Facebook: {FACEBOOK_PAGE}')
+print(f'💸 PayPal: carlos.valderas8@gmail.com')
+print()
+print('📱 Compartir:')
+print(f'  WA: https://wa.me/?text={urllib.parse.quote(msg+\" \"+INVOICE_URL)}')
+print(f'  TG: https://t.me/share/url?url={urllib.parse.quote(INVOICE_URL)}&text={urllib.parse.quote(msg)}')
+print(f'  X:  https://twitter.com/intent/tweet?text={urllib.parse.quote(msg+\" \"+INVOICE_URL)}')
+print(f'  FB: https://www.facebook.com/sharer.php?u={urllib.parse.quote(INVOICE_URL)}')
+"
